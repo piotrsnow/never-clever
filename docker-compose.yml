@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: never-clever-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+
+  # Optional local MongoDB. Only starts when you opt in:
+  #   docker compose --profile local-db up
+  # If you use MongoDB Atlas, just set MONGODB_URI in .env and skip this.
+  mongo:
+    image: mongo:7
+    container_name: never-clever-mongo
+    profiles: ["local-db"]
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
